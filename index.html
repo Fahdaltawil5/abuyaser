@@ -67,17 +67,20 @@
         .admin-item { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e0e0e0; gap: 10px; flex-wrap: wrap; }
         .btn-edit { background: #0d6efd; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
         .btn-del { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+/* تعريف خط قناة العربية */
 @font-face {
-  font-family: 'Alarabiya';
-  src: url('Alarabiya-Normal.ttf') format('truetype');
+  font-family: 'AlArabiya';
+  src: url('alarabiya.ttf') format('truetype'); /* إذا وضعته في مجلد fonts اكتب: fonts/alarabiya.ttf */
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
-body {
-  font-family: 'Alarabiya', sans-serif;
+/* تطبيق الخط على كامل عناصر الموقع */
+body, h1, h2, h3, h4, p, a, button, input, textarea, select {
+  font-family: 'AlArabiya', sans-serif !important;
 }
+
 
         @media (max-width: 768px) {
             nav ul { display: none; }
@@ -106,8 +109,8 @@ body {
             <h1 id="displayHeroTitle">أبو ياسر للمقاولات<span>دهانات • ديكور • ترميم • تشطيب</span></h1>
             <p id="displayHeroDesc">ننفذ كافة أعمال التشطيبات الداخلية والخارجية، الدهانات الحديثة، الجبس بورد، وترميم المباني بأعلى معايير الدقة والجودة.</p>
             <div class="hero-buttons">
-                <a href="#contact" class="btn-cta">احجز استشارة الآن</a>
-                <a href="#materials" class="btn-outline">تصفح المواد والديكورات</a>
+                <a href="#contact" class="btn-cta">تواصل معنا الآن</a>
+                <a href="#materials" class="btn-outline">تصفح خدماتنا واعمالنا</a>
             </div>
         </div>
     </section>
