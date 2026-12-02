@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبو ياسر للمقاولات | دهانات - ديكور - ترميم وتشطيب</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --primary: #0a10d7; --accent: #e9be33; --accent-hover: #b5952f; --light: #f8f9fa; --dark: #111820; --text: #222; --gray: #555; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Alarabiya', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4, .logo { font-family: 'Tajawal', sans-serif; font-weight: 800; }
+        body { color: var(--text); background: #fff; line-height: 1.6; }
+
+        header { background: var(--primary); color: #fff; padding: 12px 5%; position: sticky; top: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .logo { font-size: 1.5rem; color: #fff; text-decoration: none; display: flex; flex-direction: column; line-height: 1.3; }
+        .logo span { color: var(--accent); font-size: 1.1rem; font-weight: 700; margin-top: 3px; }
+        nav ul { list-style: none; display: flex; gap: 18px; }
+        nav a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .btn-cta { background: var(--accent); color: var(--dark); padding: 7px 15px; border-radius: 8px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; display: inline-block; transition: 0.3s; }
+        .btn-cta:hover { background: var(--accent-hover); }
+
+        .hero { background-size: cover;, url('hero.jpg'),background-position: center; min-height: 35vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 80px 20px; position: relative; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: #1219204b; }
+        .hero-content { position: relative; z-index: 1; max-width: 820px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; line-height: 1.3; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+        .hero h1 span { display: block; color: var(--accent); font-size: 1.7rem; font-weight: 700; margin-top: 8px; }
+        .hero p { font-size: 1.5rem; margin-bottom: 25px; color: #eee; }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-outline { border: 2px solid #fff; color: #fff; padding: 9px 20px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+
+        .section { padding: 65px 5%; }
+        .section-title { text-align: center; margin-bottom: 45px; }
+        .section-title h2 { font-size: 2.1rem; color: var(--primary); position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; width: 60%; height: 3px; background: var(--accent); position: absolute; bottom: -8px; right: 20%; }
+        .section-title p { color: var(--gray); margin-top: 15px; }
+
+        .services { background: var(--light); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .service-card { background: #fff; padding: 30px 20px; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border-bottom: 4px solid transparent; }
+        .service-card:hover { transform: translateY(-8px); border-bottom: 4px solid var(--accent); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .service-card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+        .service-card p { color: var(--gray); font-size: 0.95rem; }
+        .stats { background: var(--primary); color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 25px; text-align: center; padding: 50px 5%; }
+        .stat-item h3 { font-size: 2.5rem; color: var(--accent); font-weight: 800; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; }
+        .portfolio-item { position: relative; border-radius: 10px; overflow: hidden; height: 260px; box-shadow: 0 5px 15px #0000009b; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-overlay { position: absolute; bottom: 0; right: 0; left: 0; background: linear-gradient(transparent, rgba(17,24,32,0.9)); color: #fff; padding: 20px; }
+        .portfolio-overlay h4 { color: var(--dark); font-size: 1.2rem; }
+        .contact { background: var(--light); color: var(--text); } 
+        
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 35px; max-width: 1100px; margin: 0 auto; }
+        .box-white { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .info-item { margin-bottom: 15px; font-size: 1.05rem; color: #222; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; color: var(--primary); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+        footer { background: var(--dark); color: #ccc; text-align: center; padding: 25px 5% 80px; }
+        .admin-trigger { background: transparent; border: 1px solid #555; color: #aaa; padding: 4px 10px; border-radius: 4px; cursor: pointer; margin-top: 10px; font-size: 0.85rem; }
+        .whatsapp-float { position: fixed; bottom: 130px; left: 18px; background: #25d366; color: #fff; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 900; }
+
+        .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; overflow-y: auto; padding: 20px; }
+        .admin-panel { background: #fff; max-width: 900px; margin: 20px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .admin-header { background: var(--primary); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .admin-tabs { display: flex; background: #e9ecef; border-bottom: 2px solid #dee2e6; overflow-x: auto; }
+        .tab-btn { padding: 12px 18px; border: none; background: transparent; font-weight: 700; cursor: pointer; color: var(--primary); white-space: nowrap; }
+        .tab-btn.active { background: #fff; border-bottom: 3px solid var(--accent); color: var(--dark); }
+        .tab-content { display: none; padding: 20px; }
+        .tab-content.active { display: block; }
+        .admin-item { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e0e0e0; gap: 10px; flex-wrap: wrap; }
+        .btn-edit { background: #0d6efd; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .btn-del { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+/* تعريف خط قناة العربية */
+@font-face {
+  font-family: 'AlArabiya';
+  src: url('alarabiya.ttf') format('truetype'); /* إذا وضعته في مجلد fonts اكتب: fonts/alarabiya.ttf */
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* تطبيق الخط على كامل عناصر الموقع */
+body, h1, h2, h3, h4, p, a, button, input, textarea, select {
+  font-family: 'AlArabiya', sans-serif !important;
+}
+
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero { min-height: auto; padding: 45px 15px 55px; }
+            .hero h1 { font-size: 2rem; }
+            .hero h1 span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="logo">
+    أبو ياسر للمقاولات
+    <span>دهانات • ديكور • ترميم • تشطيب</span>
+</a>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#portfolio">معرض الأعمال</a></li>
+            </ul>
+        </nav>
+        <a href="tel/+966559462521" class="btn-cta"> اتصل بنا </a>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+    أبو ياسر للمقاولات
+    <span>دهانات • ديكور • ترميم • تشطيب</span>
+</h1>
+            <p>ننفذ كافة أعمال التشطيبات الداخلية والخارجية، الدهانات الحديثة، الجبس بورد، وترميم المباني بأعلى معايير الدقة والجودة.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-cta">تواصل معنا</a>
+                <a href="#portfolio" class="btn-outline">شاهد أعمالنا</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>خدمات أبو ياسر للمقاولات</h2>
+            <p>نغطي كافة مراحل البناء والتشطيب والتجديد بإشراف هندسي وفني متخصص</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>الدهانات الحديثة</h3>
+                <p>تنفيذ كافة أنواع الدهانات الداخلية والخارجية، بديل الرخام، بديل الخشب، البروفايل، والرشات المقاومة للعوامل الجوية.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>الديكور والجبس بورد</h3>
+                <p>تصميم وتنفيذ الأسقف المعلقة، الإضاءة المخفية، ديكورات التلفزيون والمجالس بلمسات عصرية وكلاسيكية راقية.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3>الترميم والصيانة</h3>
+                <p>إعادة تأهيل المنازل والمباني القديمة، معالجة الرطوبة والتشققات، العزل المائي والحراري، وتحديث الواجهات.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>التشطيب المتكامل</h3>
+                <p>تنفيذ أعمال المقاولات والتشطيب من العظم وحتى تسليم المفتاح، شامل السباكة، الكهرباء، البلاط، واللياسة.</p>
+            </div>
+        </div>
+    </section>
+<!--
+    <div class="stats">
+        <div class="stat-item"><h3>+10</h3><p>سنوات من الخبرة</p></div>
+        <div class="stat-item"><h3>+250</h3><p>مشروع منجز بنجاح</p></div>
+        <div class="stat-item"><h3>100%</h3><p>التزام بالمواعيد والجودة</p></div>
+        <div class="stat-item"><h3>ضمان</h3><p>على كافة أعمال التنفيذ</p></div>
+    </div>
+-->
+
+    <section id="portfolio">
+        <div class="section-title">
+            <h2>من أحدث أعمال أبو ياسر</h2>
+            <p>نماذج مختارة من مشاريعنا في الدهانات والديكور والترميم والتشطيب</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="1.jpg" alt="ديكور صالة">
+                <div class="portfolio-overlay">
+                    <h4>تشطيب وديكور مجلس مودرن</h4>
+                    <p>دهانات هادئة مع إضاءة مخفية وجبس بورد</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="2.jpg" alt="أعمال دهانات">
+                <div class="portfolio-overlay">
+                    <h4>تجديد وترميم شقة سكنية</h4>
+                    <p>معالجة الجدران وتنفيذ دهانات عالية الجودة</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="3.jpg" alt="مقاولات وتشطيب">
+                <div class="portfolio-overlay">
+                    <h4>واجهة فيلا وتشطيب خارجي</h4>
+                    <p>أعمال مقاولات متكاملة وتصميم واجهات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light" id="contact">
+        <div class="section-title">
+            <h2>تواصل مع أبو ياسر للمقاولات</h2>
+            <p>اطلب معاينة مجانية أو عرض سعر لمشروعك وسنرد عليك في أقرب وقت</p>
+        </div>
+        <div class="contact-container">
+            <div class="box-white">
+                <h3 style="color:var(--primary); margin-bottom:15px;">بيانات التواصل المباشر</h3>
+                <div class="info-item">📍 <strong>الموقع:</strong> <span id="displayAddress">المملكة العربية السعودية</span></div>
+                <div class="info-item">📞 <strong>الهاتف / واتساب:</strong> <span id="displayPhone" dir="ltr">+966559462521</span></div>
+                <div class="info-item">🏗️ <strong>التخصص:</strong> دهانات - ديكور - ترميم وتشطيب</div>
+            </div>
+            <form class="box-white" id="quoteForm">
+                <div class="form-group"><label>الاسم الكامل</label><input type="text" required placeholder="أدخل اسمك"></div>
+                <div class="form-group"><label>رقم الجوال</label><input type="tel" required placeholder="05XXXXXXXX"></div>
+                <div class="form-group"><label>القسم / الخدمة المطلوبة</label><select id="contactServiceSelect"></select></div>
+                <div class="form-group"><label>تفاصيل المشروع</label><textarea rows="3" placeholder="اكتب تفاصيل طلبك..."></textarea></div>
+                <button type="submit" class="btn-cta" style="width:100%;">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p> تصميم/ أبوعلاء الطويل</p>
+        <button class="admin-trigger" onclick="openAdmin()">⚙️ لوحة التحكم</button>
+    </footer>
+
+    <a href="https://wa.me/+966559462521" id="Float-btn whatsapp" target="_blank"  class="whatsapp-float">💬 تواصل واتساب</a>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="admin-modal" id="loginModal" style="display:none;">
+        <div class="admin-panel" style="max-width:380px; margin-top:100px; text-align:center; padding:25px;">
+            <h3 style="color:var(--primary); margin-bottom:15px;">تسجيل دخول الإدارة</h3>
+            <div class="form-group"><input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور (1234)" style="text-align:center;"></div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn-cta" onclick="checkLogin()" style="flex:1;">دخول</button>
+                <button class="btn-del" onclick="document.getElementById('loginModal').style.display='none'" style="flex:1;">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة لوحة التحكم -->
+    <div class="admin-modal" id="adminModal" style="display:none;">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h3>لوحة تحكم إدارة الموقع</h3>
+                <button class="btn-del" onclick="closeAdmin()">إغلاق ✖</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('tabMaterials', this)">إدارة المواد</button>
+                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
+                <button class="tab-btn" onclick="switchTab('tabGeneral', this)">الإعدادات وكلمة المرور</button>
+            </div>
+
+            <div class="tab-content active" id="tabMaterials">
+                <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
+                <input type="hidden" id="matEditIndex" value="-1">
+                <div class="form-group"><label>اسم المادة</label><input type="text" id="matName" placeholder="مثال: ألواح بديل الرخام"></div>
+                <div class="form-group"><label>التصنيف</label><input type="text" id="matCat" placeholder="مثال: ديكور"></div>
+                <div class="form-group"><label>السعر التقديري</label><input type="text" id="matPrice" placeholder="مثال: 85 ريال"></div>
+                <div class="form-group"><label>صورة المادة (ارفع من جهازك أو ضع رابط)</label>
+                    <input type="file" accept="image/*" onchange="previewImage(this)" style="margin-bottom:5px;">
+                    <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
+                </div>
+                <div class="form-group"><label>وصف المادة</label><textarea id="matDesc" rows="2"></textarea></div>
+                <button class="btn-cta" onclick="saveMaterial()">حفظ المادة</button>
+                <hr style="margin:20px 0;">
+                <h4>المواد المضافة حالياً</h4>
+                <div id="adminMaterialsList" style="margin-top:10px;"></div>
+            </div>
+
+            <div class="tab-content" id="tabSections">
+                <h4 style="margin-bottom:10px;">إضافة أو تعديل قسم</h4>
+                <input type="hidden" id="secEditIndex" value="-1">
+                <div class="form-group"><label>أيقونة القسم (مثل: 🎨 أو 🏗️)</label><input type="text" id="secIcon" placeholder="🎨"></div>
+                <div class="form-group"><label>اسم القسم</label><input type="text" id="secTitle"></div>
+                <div class="form-group"><label>وصف القسم</label><textarea id="secDesc" rows="2"></textarea></div>
+                <button class="btn-cta" onclick="saveSection()">حفظ القسم</button>
+                <hr style="margin:20px 0;">
+                <h4>الأقسام الحالية</h4>
+                <div id="adminSectionsList" style="margin-top:10px;"></div>
+            </div>
+
+            <div class="tab-content" id="tabGeneral">
+                <h4 style="margin-bottom:10px;">تغيير كلمة المرور</h4>
+                <div class="form-group"><label>كلمة المرور الجديدة</label><input type="text" id="inNewPass" placeholder="اكتب كلمة مرور جديدة"></div>
+                <hr style="margin:15px 0;">
+                <div class="form-group"><label>اسم المؤسسة</label><input type="text" id="inTitleMain"></div>
+                <div class="form-group"><label>العنوان الفرعي</label><input type="text" id="inTitleSub"></div>
+                <div class="form-group"><label>وصف الهيرو</label><textarea id="inHeroDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>رابط صورة الهيرو</label><input type="text" id="inHeroImg"></div>
+                <div class="form-group"><label>رقم الواتساب</label><input type="text" id="inPhone"></div>
+                <div class="form-group"><label>الموقع</label><input type="text" id="inAddress"></div>
+                <button class="btn-cta" onclick="saveGeneral()">حفظ الإعدادات</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultData = {
+            titleMain: "أبو ياسر للمقاولات",
+            titleSub: "دهانات • ديكور • ترميم • تشطيب",
+            heroDesc: "ننفذ كافة أعمال التشطيبات الداخلية والخارجية، الدهانات الحديثة، الجبس بورد، وترميم المباني بأعلى معايير الدقة والجودة.",
+            heroImg: "https://unsplash.com",
+            phone: "966559462521",
+            address: "المملكة العربية السعودية",
+            sections: [
+                { icon: "🎨", title: "الدهانات الحديثة", desc: "تنفيذ كافة أنواع الدهانات الداخلية والخارجية، البروفايل، والدهانات المقاومة للعوامل الجوية." },
+                { icon: "🏛️", title: "الديكور والجبس بورد", desc: "تصميم وتنفيذ الأسقف المعلقة، الإضاءة المخفية، بديل الرخام وبديل الخشب." },
+                { icon: "🛠️", title: "الترميم والصيانة", desc: "معالجة الرطوبة والتشققات، العزل المائي والحراري، وتجديد الفلل والشقق." },
+                { icon: "🏗️", title: "التشطيب المتكامل", desc: "تنفيذ أعمال المقاولات من العظم وحتى تسليم المفتاح بأعلى جودة." }
+            ],
+            materials: [
+                { name: "ألواح بديل الرخام الفاخر", cat: "ديكور", price: "", img: "hero.jpg", desc: "ألواح مقاومة للرطوبة والحرارة بتصاميم رخامية عصرية للمجالس والمداخل." },
+                { name: "دهانات جوتن داخلية فاخرة", cat: "دهانات", price: "", img: "https://unsplash.com", desc: "دهانات قابلة للغسيل بألوان هادئة وثابتة تدوم طويلاً." }
+            ]
+        };
+
+        let siteData = JSON.parse(localStorage.getItem('abuYasserSite')) || defaultData;
+
+        function renderSite() {
+            document.getElementById('displayLogo').innerHTML = siteData.titleMain + '<span>' + siteData.titleSub + '</span>';
+            document.getElementById('displayHeroTitle').innerHTML = siteData.titleMain + '<span>' + siteData.titleSub + '</span>';
+            document.getElementById('displayHeroDesc').innerText = siteData.heroDesc;
+            document.getElementById('home').style.backgroundImage = "url('" + siteData.heroImg + "')";
+            document.getElementById('displayAddress').innerText = siteData.address;
+            document.getElementById('displayPhone').innerText = "+" + siteData.phone;
+            document.getElementById('whatsappFloat').href = "https://wa.me" + siteData.phone;
+
+            let secHTML = '', selHTML = '';
+            siteData.sections.forEach(s => {
+                secHTML += '<div class="card"><div class="service-body"><div class="service-icon">' + s.icon + '</div><h3>' + s.title + '</h3><p>' + s.desc + '</p></div></div>';
+                selHTML += '<option>' + s.title + '</option>';
+            });
+            document.getElementById('servicesContainer').innerHTML = secHTML;
+            document.getElementById('contactServiceSelect').innerHTML = selHTML;
+
+            let matHTML = '';
+            siteData.materials.forEach(m => {
+                matHTML += '<div class="card"><img src="' + m.img + '" class="material-img"><div class="material-body"><span class="material-tag">' + m.cat + '</span><h3>' + m.name + '</h3><p style="color:#555;font-size:0.9rem;margin-top:5px;">' + m.desc + '</p>' + (m.price ? '<div class="material-price">' + m.price + '</div>' : '') + '</div></div>';
+            });
+            document.getElementById('materialsContainer').innerHTML = matHTML;
+            localStorage.setItem('abuYasserSite', JSON.stringify(siteData));
+        }
+
+        function openAdmin() {
+            document.getElementById('loginModal').style.display = 'block';
+            document.getElementById('adminPassInput').value = '';
+        }
+        function checkLogin() {
+            let savedPass = localStorage.getItem('abuYasserPass') || "1234";
+            if (document.getElementById('adminPassInput').value === savedPass) {
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('adminModal').style.display = 'block';
+                loadAdminFields();
+            } else { alert("كلمة المرور غير صحيحة!"); }
+        }
+        function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+        function loadAdminFields() {
+            document.getElementById('inTitleMain').value = siteData.titleMain;
+            document.getElementById('inTitleSub').value = siteData.titleSub;
+            document.getElementById('inHeroDesc').value = siteData.heroDesc;
+            document.getElementById('inHeroImg').value = siteData.heroImg;
+            document.getElementById('inPhone').value = siteData.phone;
+            document.getElementById('inAddress').value = siteData.address;
+
+            let sList = '';
+            siteData.sections.forEach((s, i) => {
+                sList += '<div class="admin-item"><span>' + s.icon + ' <strong>' + s.title + '</strong></span><div><button class="btn-edit" onclick="editSection(' + i + ')">تعديل</button> <button class="btn-del" onclick="deleteSection(' + i + ')">حذف</button></div></div>';
+            });
+            document.getElementById('adminSectionsList').innerHTML = sList;
+
+            let mList = '';
+            siteData.materials.forEach((m, i) => {
+                mList += '<div class="admin-item"><span><strong>' + m.name + '</strong> (' + m.cat + ')</span><div><button class="btn-edit" onclick="editMaterial(' + i + ')">تعديل</button> <button class="btn-del" onclick="deleteMaterial(' + i + ')">حذف</button></div></div>';
+            });
+            document.getElementById('adminMaterialsList').innerHTML = mList;
+        }
+        function saveGeneral() {
+            let newPass = document.getElementById('inNewPass').value.trim();
+            if (newPass !== "") { localStorage.setItem('abuYasserPass', newPass); document.getElementById('inNewPass').value = ""; }
+            siteData.titleMain = document.getElementById('inTitleMain').value;
+            siteData.titleSub = document.getElementById('inTitleSub').value;
+            siteData.heroDesc = document.getElementById('inHeroDesc').value;
+            siteData.heroImg = document.getElementById('inHeroImg').value;
+            siteData.phone = document.getElementById('inPhone').value;
+            siteData.address = document.getElementById('inAddress').value;
+            renderSite(); alert("تم الحفظ بنجاح!");
+        }
+        function saveSection() {
+            let idx = parseInt(document.getElementById('secEditIndex').value);
+            let obj = { icon: document.getElementById('secIcon').value || "🏗️", title: document.getElementById('secTitle').value, desc: document.getElementById('secDesc').value };
+            if (!obj.title) return alert("اكتب اسم القسم");
+            if (idx === -1) siteData.sections.push(obj); else siteData.sections[idx] = obj;
+            document.getElementById('secEditIndex').value = "-1";
+            document.getElementById('secIcon').value = ""; document.getElementById('secTitle').value = ""; document.getElementById('secDesc').value = "";
+            renderSite(); loadAdminFields();
+        }
+        function editSection(i) {
+            document.getElementById('secEditIndex').value = i;
+            document.getElementById('secIcon').value = siteData.sections[i].icon;
+            document.getElementById('secTitle').value = siteData.sections[i].title;
+            document.getElementById('secDesc').value = siteData.sections[i].desc;
+        }
+        function deleteSection(i) {
+            if (confirm("حذف القسم؟")) { siteData.sections.splice(i, 1); renderSite(); loadAdminFields(); }
+        }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = e => document.getElementById('matImgUrl').value = e.target.result;
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function saveMaterial() {
+            let idx = parseInt(document.getElementById('matEditIndex').value);
+            let obj = { name: document.getElementById('matName').value, cat: document.getElementById('matCat').value || "عام", price: document.getElementById('matPrice').value, img: document.getElementById('matImgUrl').value || "https://unsplash.com", desc: document.getElementById('matDesc').value };
+            if (!obj.name) return alert("اكتب اسم المادة");
+            if (idx === -1) siteData.materials.push(obj); else siteData.materials[idx] = obj;
+            document.getElementById('matEditIndex').value = "-1";
+            document.getElementById('matName').value = ""; document.getElementById('matCat').value = ""; document.getElementById('matPrice').value = ""; document.getElementById('matImgUrl').value = ""; document.getElementById('matDesc').value = "";
+            renderSite(); loadAdminFields();
+        }
+        function editMaterial(i) {
+            document.getElementById('matEditIndex').value = i;
+            document.getElementById('matName').value = siteData.materials[i].name;
+            document.getElementById('matCat').value = siteData.materials[i].cat;
+            document.getElementById('matPrice').value = siteData.materials[i].price;
+            document.getElementById('matImgUrl').value = siteData.materials[i].img;
+            document.getElementById('matDesc').value = siteData.materials[i].desc;
+        }
+        function deleteMaterial(i) {
+            if (confirm("حذف المادة؟")) { siteData.materials.splice(i, 1); renderSite(); loadAdminFields(); }
+        }
+        document.getElementById('quoteForm').addEventListener('submit', e => {
+            e.preventDefault(); alert('تم استلام طلبك بنجاح! سيتواصل معك أبو ياسر للمقاولات قريباً.'); e.target.reset();
+        });
+        renderSite();
+    </script>
+</body>
+</html>
