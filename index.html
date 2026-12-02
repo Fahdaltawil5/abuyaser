@@ -20,8 +20,11 @@
         .btn-cta { background: var(--accent); color: var(--dark); padding: 7px 15px; border-radius: 8px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; display: inline-block; transition: 0.3s; }
         .btn-cta:hover { background: var(--accent-hover); }
 
-        .hero { background-size: cover;, url('hero.jpg'),background-position: center; min-height: 35vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 80px 20px; position: relative; }
-        .hero::before { content: ''; position: absolute; inset: 0; background: #1219204b; }
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.52), rgba(15, 23, 42, 0.55)), url('hero.jpg') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px; }        
         .hero-content { position: relative; z-index: 1; max-width: 820px; }
         .hero h1 { font-size: 3rem; margin-bottom: 15px; line-height: 1.3; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
         .hero h1 span { display: block; color: var(--accent); font-size: 1.7rem; font-weight: 700; margin-top: 8px; }
@@ -48,8 +51,8 @@
         .portfolio-item { position: relative; border-radius: 10px; overflow: hidden; height: 260px; box-shadow: 0 5px 15px #0000009b; }
         .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
         .portfolio-item:hover img { transform: scale(1.1); }
-        .portfolio-overlay { position: absolute; bottom: 0; right: 0; left: 0; background: linear-gradient(transparent, rgba(17,24,32,0.9)); color: #fff; padding: 20px; }
-        .portfolio-overlay h4 { color: var(--dark); font-size: 1.2rem; }
+        .portfolio-overlay { position: absolute; bottom: 0; right: 0; left: 0; background: linear-gradient(transparent, #7aa3f6); color: #fff; padding: 20px; text-shadow: 0 2px 8px #ffffff;}
+        .portfolio-overlay h4 { color: var(--dark); font-size: 1.5rem; }
         .contact { background: var(--light); color: var(--text); } 
         
         .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 35px; max-width: 1100px; margin: 0 auto; }
@@ -58,7 +61,7 @@
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; color: var(--primary); }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
-        footer { background: var(--dark); color: #ccc; text-align: center; padding: 25px 5% 80px; }
+        . footer { background: var(--dark); color: #ccc; text-align: center; padding: 25px 5% 80px; }
         .admin-trigger { background: transparent; border: 1px solid #555; color: #aaa; padding: 4px 10px; border-radius: 4px; cursor: pointer; margin-top: 10px; font-size: 0.85rem; }
         .whatsapp-float { position: fixed; bottom: 130px; left: 18px; background: #25d366; color: #fff; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 900; }
 
@@ -73,16 +76,16 @@
         .admin-item { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #e0e0e0; gap: 10px; flex-wrap: wrap; }
         .btn-edit { background: #0d6efd; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
         .btn-del { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
-/* تعريف خط قناة العربية */
+
 @font-face {
   font-family: 'AlArabiya';
-  src: url('alarabiya.ttf') format('truetype'); /* إذا وضعته في مجلد fonts اكتب: fonts/alarabiya.ttf */
+  src: url('fonts/alarabiya.ttf') format('truetype'); /* إذا وضعته في مجلد fonts اكتب: fonts/alarabiya.ttf */
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
-/* تطبيق الخط على كامل عناصر الموقع */
+
 body, h1, h2, h3, h4, p, a, button, input, textarea, select {
   font-family: 'AlArabiya', sans-serif !important;
 }
@@ -110,7 +113,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
                 <li><a href="#portfolio">معرض الأعمال</a></li>
             </ul>
         </nav>
-        <a href="tel/+966559462521" class="btn-cta"> اتصل بنا </a>
+        <a href="tel:+966559462521" class="btn-call"> اتصل بنا </a>
     </header>
 
     <section class="hero" id="home">
@@ -166,7 +169,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
 
     <section id="portfolio">
         <div class="section-title">
-            <h2>من أحدث أعمال أبو ياسر</h2>
+            <h2>من أعمالنا  </h2>
             <p>نماذج مختارة من مشاريعنا في الدهانات والديكور والترميم والتشطيب</p>
         </div>
         <div class="portfolio-grid">
