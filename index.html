@@ -221,7 +221,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
     </section>
 
     <footer>
-   <div style="text-align: center; padding: 8px; color font: #ffffff; font-size: 18px; display: #ffffff; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;">
+   <div style="text-align: center; padding: 8px; color font: #ffffff!imprtant; font-size: 18px; display: #ffffff; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;">
     <a href="https://wa.me/+967736248969" target="_blank" class="cta-top">تصميم / ابوعلاء الطويل</a>
     
     <!-- زر الاتصال المباشر -->
@@ -279,7 +279,8 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
                     <input type="file" accept="image/*"  style="margin-bottom:5px;">
                     <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
                 </div>
-                <div class="form-group"><label>وصف المادة</label><textarea id="matDesc" rows="2"></textarea></div>
+               <div class="form-group"><label>وصف المادة</label><textarea id="matDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>ترتيب الظهور (1 يظهر أولاً)</label><input type="number" id="matOrder" value="1"></div>
                 <button class="btn-cta" onclick="saveMaterial()">حفظ المادة</button>
                 <hr style="margin:20px 0;">
                 <h4>المواد المضافة حالياً</h4>
@@ -339,7 +340,7 @@ async function loadFromDB() {
     }
     const { data: secs } = await sb.from('sections').select('*').order('id');
     if (secs) siteData.sections = secs;
-    const { data: mats } = await sb.from('materials').select('*').order('id');
+    const { data: mats } = await sb.from('materials').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true });
     if (mats) siteData.materials = mats;
     renderSite();
 }
@@ -493,13 +494,15 @@ async function saveMaterial() {
         name: document.getElementById('matName').value,
         category: document.getElementById('matCat').value || 'عام',
         image_url: imgUrl || 'hero.jpg',
-        description: document.getElementById('matDesc').value
+        description: document.getElementById('matDesc').value, 
+        sort_order: parseInt(document.getElementById('matOrder').value) || 1
+
     };
     if (!obj.name) return alert('اكتب اسم المادة');
     const { error } = (editId === '-1') ? await sb.from('materials').insert([obj]) : await sb.from('materials').update(obj).eq('id', editId);
     if (error) return alert('خطأ: ' + error.message);
-    document.getElementById('matEditIndex').value = '-1';
-    document.getElementById('matName').value = ''; document.getElementById('matCat').value = ''; document.getElementById('matImgUrl').value = ''; document.getElementById('matDesc').value = '';
+    document.getElementById('matEditIndex').value = '1';
+    document.getElementById('matName').value = ''; document.getElementById('matCat').value = ''; document.getElementById('matImgUrl').value = ''; document.getElementById('matDesc').value = '';document.getElementById('matorder').value = '1';
     if (fileInput) fileInput.value = '';
     await loadFromDB(); loadAdminFields();
 }
@@ -511,6 +514,8 @@ function editMaterial(i) {
     document.getElementById('matCat').value = m.category || '';
     document.getElementById('matImgUrl').value = m.image_url || '';
     document.getElementById('matDesc').value = m.description || '';
+    document.getElementById('matOrder').value = m.sort_order || 1;
+
 }
 
 async function deleteMaterial(id) {
