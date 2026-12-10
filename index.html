@@ -158,6 +158,18 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
             </div>
         </div>
     </section>
+
+    <section class="section" id="sectionPage" style="display:none; min-height:80vh; background:#f8f9fa;">
+    <div style="max-width:1100px; margin:0 auto;">
+        <button class="btn-cta" onclick="closeSectionPage()" style="margin-bottom:20px;">⬅ العودة للرئيسية</button>
+        <div class="section-title">
+            <h2 id="secPageTitle">اسم القسم</h2>
+            <p id="secPageDesc">وصف القسم</p>
+        </div>
+        <div class="portfolio-grid" id="secPageMaterials"></div>
+    </div>
+</section>
+
 <!--
     <div class="stats">
         <div class="stat-item"><h3>+10</h3><p>سنوات من الخبرة</p></div>
@@ -252,7 +264,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
                 <input type="hidden" id="matEditIndex" value="-1">
                 <div class="form-group"><label>اسم المادة</label><input type="text" id="matName" placeholder="مثال:  ترميم"></div>
-                <div class="form-group"><label>التصنيف</label><input type="text" id="matCat" placeholder="مثال: ديكور"></div>
+                <div class="form-group"><label>القسم التابع له</label><select id="matCat"></select></div>
                 <div class="form-group"><label>صورة المادة (ارفع من جهازك أو ضع رابط)</label>
                     <input type="file" accept="image/*"  style="margin-bottom:5px;">
                     <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
@@ -332,14 +344,15 @@ function renderSite() {
     if(document.getElementById('displayPhone')) document.getElementById('displayPhone').innerText = "+" + siteData.phone;
     if(document.getElementById('whatsappFloat')) document.getElementById('whatsappFloat').href = "https://wa.me" + siteData.phone;
 
-    let secHTML = '', selHTML = '';
+        let secHTML = '', selHTML = '';
     siteData.sections.forEach(s => {
-        const imgTag = s.image_url ? `<img src="${s.image_url}" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px;">` : `<div class="service-icon">${s.icon || '🏗️'}</div>`;
-        secHTML += `<div class="service-card">${imgTag}<h3>${s.title}</h3><p>${s.description || ''}</p></div>`;
-        selHTML += `<option>${s.title}</option>`;
+        const imgTag = s.image_url ? `<img src="${s.image_url}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px;">` : `<div class="service-icon">${s.icon || '🏗️'}</div>`;
+        secHTML += `<div class="service-card" onclick="openSectionPage('${s.title}')" style="cursor:pointer;">${imgTag}<h3>${s.title}</h3><p>${s.description || ''}</p><span style="display:inline-block;margin-top:10px;color:var(--primary);font-weight:bold;font-size:0.9rem;">عرض المواد والأعمال ⬅</span></div>`;
+        selHTML += `<option value="${s.title}">${s.title}</option>`;
     });
     if(document.getElementById('servicesContainer')) document.getElementById('servicesContainer').innerHTML = secHTML;
     if(document.getElementById('contactServiceSelect')) document.getElementById('contactServiceSelect').innerHTML = selHTML;
+    if(document.getElementById('matCat')) document.getElementById('matCat').innerHTML = selHTML;
 
     let matHTML = '';
     siteData.materials.forEach(m => {
@@ -347,6 +360,34 @@ function renderSite() {
     });
     if(document.getElementById('portfolioContainer')) document.getElementById('portfolioContainer').innerHTML = matHTML;
 }
+
+    function openSectionPage(secTitle) {
+    const sec = siteData.sections.find(s => s.title === secTitle);
+    document.getElementById('secPageTitle').innerText = secTitle;
+    document.getElementById('secPageDesc').innerText = sec ? (sec.description || '') : '';
+    
+    const filtered = siteData.materials.filter(m => m.category === secTitle);
+    let html = '';
+    if (filtered.length === 0) {
+        html = '<p style="text-align:center;grid-column:1/-1;color:#666;padding:30px;">لا توجد مواد مضافة في هذا القسم حالياً.</p>';
+    } else {
+        filtered.forEach(m => {
+            html += `<div class="portfolio-item"><img src="${m.image_url || 'hero.jpg'}" alt="${m.name}"><div class="portfolio-overlay"><h4>${m.name}</h4><p>${m.description || ''}</p></div></div>`;
+        });
+    }
+    document.getElementById('secPageMaterials').innerHTML = html;
+    
+    document.querySelectorAll('section, .stats').forEach(el => { if(el.id !== 'sectionPage') el.style.display = 'none'; });
+    document.getElementById('sectionPage').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+function closeSectionPage() {
+    document.getElementById('sectionPage').style.display = 'none';
+    document.querySelectorAll('section, .stats').forEach(el => { if(el.id !== 'sectionPage') el.style.display = ''; });
+}
+
+    
 async function openAdmin() {
     const { data: { session } } = await sb.auth.getSession();
     if (session) {
