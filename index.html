@@ -280,6 +280,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
             <div class="admin-tabs">
                 <button class="tab-btn active" onclick="switchTab('tabMaterials', this)">إدارة المواد</button>
                 <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
+                <button class="tab-btn" onclick="switchTab('tabWorks', this)">إدارة من أعمالنا</button>
                 <button class="tab-btn" onclick="switchTab('tabGeneral', this)">الإعدادات وكلمة المرور</button>
             </div>
 
@@ -319,7 +320,6 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
                 <div class="form-group"><label>اسم القسم</label><input type="text" id="secTitle"></div>
                 <div class="form-group"><label>وصف القسم</label><textarea id="secDesc" rows="2"></textarea></div> 
                 <div class="form-group"><label>صورة القسم (اختياري)</label><input type="file" id="secFile" accept="image/*"><input type="text" id="secImgUrl" placeholder="أو الصق رابط الصورة"></div>
-                <button class="tab-btn" onclick="switchTab('tabWorks', this)">إدارة من أعمالنا</button>
                 <button class="btn-cta" onclick="saveSection()">حفظ القسم</button>
                 <hr style="margin:20px 0;">
                 <h4>الأقسام الحالية</h4>
