@@ -385,7 +385,7 @@ async function checkLogin() {
     if (!user || !pass) return alert('أدخل اسم المستخدم وكلمة المرور');
     const email = user.includes('@') ? user : user + '@abuyaser.local';
     const { error } = await sb.auth.signInWithPassword({ email, password: pass });
-    if (error) return alert('بيانات الدخول غير صحيحة!');
+    if (error) return alert('السبب: ' + error.message);
     document.getElementById('loginModal').style.display = 'none';
     document.getElementById('adminModal').style.display = 'block';
     loadAdminFields();
