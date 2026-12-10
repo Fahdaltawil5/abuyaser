@@ -209,6 +209,18 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
             </form>
         </div>
     </section>
+<!-- نافذة عرض الصورة المكبرة -->
+<div class="admin-modal" id="imagePreviewModal" onclick="if(event.target===this) this.style.display='none'" style="display:none; z-index:3000;">
+    <div class="admin-panel" style="max-width:650px; margin-top:50px; text-align:center; padding:15px;">
+        <img id="previewModalImg" src="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:8px; margin-bottom:15px;">
+        <h3 id="previewModalTitle" style="color:var(--primary); margin-bottom:8px;"></h3>
+        <p id="previewModalDesc" style="color:#555; margin-bottom:15px;"></p>
+        <div style="display:flex; gap:10px; justify-content:center;">
+            <a id="previewModalWa" href="#" target="_blank" class="btn-cta">💬 اطلب مثل هذا العمل</a>
+            <button class="btn-del" onclick="document.getElementById('imagePreviewModal').style.display='none'">إغلاق ✖</button>
+        </div>
+    </div>
+</div>
 
     <footer>
    <div style="text-align: center; padding: 8px; color font: #ffffff!imprtant; font-size: 18px; display: #ffffff; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;">
@@ -356,7 +368,7 @@ function renderSite() {
 
     let matHTML = '';
     siteData.materials.forEach(m => {
-        matHTML += `<div class="portfolio-item"><img src="${m.image_url || 'hero.jpg'}" alt="${m.name}"><div class="portfolio-overlay"><h4>${m.name}</h4><p>${m.description || ''}</p></div></div>`;
+        matHTML += `<div class="portfolio-item" onclick="openImagePreview('${m.image_url || 'hero.jpg'}', '${m.name}', '${(m.description || '').replace(/'/g, "\\'")}')" style="cursor:pointer;"><img src="${m.image_url || 'hero.jpg'}" alt="${m.name}"><div class="portfolio-overlay"><h4>${m.name}</h4><p>${m.description || ''}</p></div></div>`;
     });
     if(document.getElementById('portfolioContainer')) document.getElementById('portfolioContainer').innerHTML = matHTML;
 }
@@ -542,6 +554,14 @@ async function deleteMaterial(id) {
 }
 
 loadFromDB();
+    function openImagePreview(img, title, desc) {
+    document.getElementById('previewModalImg').src = img;
+    document.getElementById('previewModalTitle').innerText = title;
+    document.getElementById('previewModalDesc').innerText = desc;
+    document.getElementById('previewModalWa').href = `https://wa.me{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أستفسر عن: ' + title)}`;
+    document.getElementById('imagePreviewModal').style.display = 'block';
+}
+
 </script>
 </body>
             </html>
