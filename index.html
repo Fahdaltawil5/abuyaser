@@ -63,7 +63,7 @@
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
         footer { background: var(--primary); color: #ffffff; text-align:white ; padding: 15px 5% 15px; }>
         .admin-trigger { background: transparent; border: 1px solid #aeababb2; color: #d3d2d2c9; padding: 3px 6px; border-radius: 2px; cursor: pointer; margin-top: 10px; font-size: 0.65rem; }
-        .whatsapp-float { position: fixed; bottom: 130px; left: 18px; background: #25d366; color: #fff; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 900; }
+        .whatsapp-float { position: fixed; bottom: 150px; left: 5px; background: #25d366; color: #fff; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 900; }
 
         .admin-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; overflow-y: auto; padding: 20px; }
         .admin-panel { background: #fff; max-width: 900px; margin: 20px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
@@ -163,8 +163,8 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
     <div style="max-width:1100px; margin:0 auto;">
         <button class="btn-cta" onclick="closeSectionPage()" style="margin-bottom:20px;">⬅ العودة للرئيسية</button>
         <div class="section-title">
-            <h2 id="secPageTitle">اسم القسم</h2>
-            <p id="secPageDesc">وصف القسم</p>
+            <h2> id="secPageTitle">اسم القسم</h2>
+            <p> id="secPageDesc">وصف القسم</p>
         </div>
         <div class="portfolio-grid" id="secPageMaterials"></div>
     </div>
@@ -177,7 +177,8 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
         <span id="workPageCat" style="background:var(--accent); color:var(--dark); padding:4px 12px; border-radius:20px; font-weight:bold; font-size:0.9rem;"></span>
         <h2 id="workPageTitle" style="color:var(--primary); margin:15px 0 10px; font-size:1.8rem;"></h2>
         <p id="workPageDesc" style="color:#444; font-size:1.1rem; line-height:1.8; margin-bottom:25px;"></p>
-        <a id="workPageWa" href="#" target="_blank" class="btn-cta" style="font-size:1.1rem; padding:12px 25px;">💬 اطلب تنفيذ عمل مماثل عبر واتساب</a>
+        <div class="portfolio-grid" id="workPageGallery" style="margin-top:25px;"></div>
+        <a id="workPageWa" href="#" target="_blank" class="btn-cta" style="font-size:1.1rem; padding:10px 20px;">💬 اطلب تنفيذ عمل مماثل عبر واتساب</a>
     </div>
 </section>
 
@@ -201,7 +202,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
 
     <section class="bg-light" id="contact">
         <div class="section-title">
-            <h2>تواصل مع أبو ياسر للمقاولات</h2>
+            <h2>تواصل مع أبو ياسر </h2>
             <p>اطلب معاينة مجانية أو عرض سعر لمشروعك وسنرد عليك في أقرب وقت</p>
         </div>
         <div class="contact-container">
@@ -234,7 +235,7 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
 </div>
 
     <footer>
-   <div style="text-align: center; padding: 8px; color font: #ffffff!imprtant; font-size: 18px; display: #ffffff; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;">
+   <div style="text-align: center; padding: 8px; color font: #ffffff !imprtant; font-size: 18px; display: #ffffff; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;">
     <a href="https://wa.me/+967736248969" target="_blank" class="cta-top">تصميم / ابوعلاء الطويل</a>
     
     <!-- زر الاتصال المباشر -->
@@ -279,8 +280,8 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
             </div>
             <div class="admin-tabs">
                 <button class="tab-btn active" onclick="switchTab('tabMaterials', this)">إدارة المواد</button>
-                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
                 <button class="tab-btn" onclick="switchTab('tabWorks', this)">إدارة من أعمالنا</button>
+                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
                 <button class="tab-btn" onclick="switchTab('tabGeneral', this)">الإعدادات وكلمة المرور</button>
             </div>
 
@@ -300,18 +301,24 @@ body, h1, h2, h3, h4, p, a, button, input, textarea, select {
                 <h4>المواد المضافة حالياً</h4>
                 <div id="adminMaterialsList" style="margin-top:10px;"></div>
             </div>
-<div class="tab-content" id="tabWorks">
-    <h4 style="margin-bottom:10px;">إضافة أو تعديل عمل في (من أعمالنا)</h4>
-    <input type="hidden" id="workEditIndex" value="-1">
-    <div class="form-group"><label>عنوان العمل</label><input type="text" id="workTitle" placeholder="مثال: ديكور مجلس مودرن"></div>
-    <div class="form-group"><label>التصنيف</label><input type="text" id="workCat" placeholder="مثال: ديكور"></div>
-    <div class="form-group"><label>صورة العمل</label><input type="file" id="workFile" accept="image/*" style="margin-bottom:5px;"><input type="text" id="workImgUrl" placeholder="أو الصق رابط الصورة"></div>
-    <div class="form-group"><label>تفاصيل العمل</label><textarea id="workDesc" rows="3"></textarea></div>
-    <button class="btn-cta" onclick="saveWork()">حفظ العمل</button>
-    <hr style="margin:20px 0;">
-    <h4>الأعمال المضافة حالياً</h4>
-    <div id="adminWorksList" style="margin-top:10px;"></div>
-</div>
+
+       <div class="tab-content" id="tabWorks">
+        <h4 style="margin-bottom:10px;">إضافة أو تعديل عمل في (من أعمالنا)</h4>
+        <input type="hidden" id="workEditIndex" value="-1">
+        <div class="form-group"><label>عنوان العمل</label><input type="text" id="workTitle" placeholder="مثال: ديكور مجلس مودرن"></div>
+        <div class="form-group"><label>التصنيف</label><input type="text" id="workCat" placeholder="مثال: ديكور"></div>
+        <div class="form-group"><label>صورة العمل</label><input type="file" id="workFile" accept="image/*" style="margin-bottom:5px;"><input type="text" id="workImgUrl" placeholder="أو الصق رابط الصورة"></div>
+        <div class="form-group"><label>تفاصيل العمل</label><textarea id="workDesc" rows="3"></textarea></div>
+        <button class="btn-cta" onclick="saveWork()">حفظ العمل</button>
+           <hr style="margin:20px 0;">
+        <h4 style="margin-bottom:10px;">إضافة صور إضافية داخل عمل موجود</h4>
+        <div class="form-group"><label>اختر العمل</label><select id="selectWorkForImg"></select></div>
+        <div class="form-group"><label>صورة إضافية</label><input type="file" id="extraWorkFile" accept="image/*"></div>
+        <div class="form-group"><label>وصف مختصر للصورة (اختياري)</label><input type="text" id="extraWorkCaption" placeholder="مثال: زاوية أخرى للمجلس"></div>
+        <button class="btn-cta" onclick="addExtraWorkImage()">+ إضافة الصورة داخل العمل</button>
+        <h4>الأعمال المضافة حالياً</h4>
+        <div id="adminWorksList" style="margin-top:10px;"></div>
+  </div>
 
             <div class="tab-content" id="tabSections">
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل قسم</h4>
@@ -350,7 +357,7 @@ let siteData = {
     titleMain: "أبو ياسر للمقاولات", titleSub: "دهانات • ديكور • ترميم • تشطيب",
     heroDesc: "ننفذ كافة أعمال التشطيبات الداخلية والخارجية، الدهانات الحديثة، الجبس بورد، وترميم المباني بأعلى معايير الدقة والجودة.",
     heroImg: "hero.jpg", phone: "966559462521", address: "المملكة العربية السعودية",
-    sections: [], materials: [], works:[] 
+    sections: [], materials: [], works: [], workimages: [] 
 };
 
 async function loadFromDB() {
@@ -370,6 +377,8 @@ async function loadFromDB() {
     if (mats) siteData.materials = mats;
     const { data: wrks } = await sb.from('works').select('*').order('id', { ascending: false });
     if (wrks) siteData.works = wrks;
+    const { data: wImgs } = await sb.from('work_images').select('*').order('id');
+    if (wImgs) siteData.workImages = wImgs;
 
     renderSite();
 }
@@ -381,12 +390,12 @@ function renderSite() {
     if(document.getElementById('home')) document.getElementById('home').style.backgroundImage = "linear-gradient(rgba(30,58,138,0.52), rgba(15,23,42,0.55)), url('" + siteData.heroImg + "')";
     if(document.getElementById('displayAddress')) document.getElementById('displayAddress').innerText = siteData.address;
     if(document.getElementById('displayPhone')) document.getElementById('displayPhone').innerText = "+" + siteData.phone;
-    if(document.getElementById('whatsappFloat')) document.getElementById('whatsappFloat').href = "https://wa.me" + siteData.phone;
+    if(document.getElementById('whatsappFloat')) document.getElementById('whatsappFloat').href = "https://wa.me/+966559462521" + siteData.phone;
 
         let secHTML = '', selHTML = '';
     siteData.sections.forEach(s => {
         const imgTag = s.image_url ? `<img src="${s.image_url}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px;">` : `<div class="service-icon">${s.icon || '🏗️'}</div>`;
-        secHTML += `<div class="service-card" onclick="openSectionPage('${s.title}')" style="cursor:pointer;">${imgTag}<h3>${s.title}</h3><p>${s.description || ''}</p><span style="display:inline-block;margin-top:10px;color:var(--primary);font-weight:bold;font-size:0.9rem;">عرض المواد والأعمال ⬅</span></div>`;
+        secHTML += `<div class="service-card" onclick="openSectionPage('${s.title}')" style="cursor:pointer;">${imgTag}<h3>${s.title}</h3><p>${s.description || ''}</p><span style="display:inline-block;margin-top:10px;color:var(--primary);font-weight:bold;font-size:0.9rem;"> <!--عرض التفاصيل--> </span></div>`;
         selHTML += `<option value="${s.title}">${s.title}</option>`;
     });
     if(document.getElementById('servicesContainer')) document.getElementById('servicesContainer').innerHTML = secHTML;
@@ -395,7 +404,7 @@ function renderSite() {
 
     let workHTML = '';
 siteData.works.forEach((w, i) => {
-    workHTML += `<div class="portfolio-item" onclick="openWorkPage(${i})" style="cursor:pointer;"><img src="${w.image_url || 'hero.jpg'}" alt="${w.title}"><div class="portfolio-overlay"><h4>${w.title}</h4><p>${w.description || ''}</p></div></div>`;
+    workHTML += `<div class="portfolio-item" onclick="openWorkPage(${i})" style="cursor:pointer;"><img src="${w.image_url || 'hero.jpg'}" alt="${w.title}"><div class="portfolio-overlay"><h4>${w.title}</h4><p style="color:#111820; font-size:0.95rem; margin-top:4px; text-shadow:none;">${w.description || ''}</p></div></div>`;
 });
 if(document.getElementById('portfolioContainer')) document.getElementById('portfolioContainer').innerHTML = workHTML;
 }
@@ -477,11 +486,15 @@ function loadAdminFields() {
         mList += `<div class="admin-item"><span><strong>${m.name}</strong> (${m.category || ''})</span><div><button class="btn-edit" onclick="editMaterial(${i})">تعديل</button> <button class="btn-del" onclick="deleteMaterial(${m.id})">حذف</button></div></div>`;
     });
     document.getElementById('adminMaterialsList').innerHTML = mList;
-let wList = '';
-siteData.works.forEach((w, i) => {
+    let wList = '';
+    siteData.works.forEach((w, i) => {
     wList += `<div class="admin-item"><span><strong>${w.title}</strong> (${w.category || ''})</span><div><button class="btn-edit" onclick="editWork(${i})">تعديل</button> <button class="btn-del" onclick="deleteWork(${w.id})">حذف</button></div></div>`;
-});
-if(document.getElementById('adminWorksList')) document.getElementById('adminWorksList').innerHTML = wList;
+    });
+    if(document.getElementById('adminWorksList')) document.getElementById('adminWorksList').innerHTML = wList;
+
+    let wOpt = '';
+    siteData.works.forEach(w => wOpt += `<option value="${w.id}">${w.title}</option>`);
+    if(document.getElementById('selectWorkForImg')) document.getElementById('selectWorkForImg').innerHTML = wOpt;
 
 }
 
@@ -602,10 +615,30 @@ function openWorkPage(i) {
     document.getElementById('workPageTitle').innerText = w.title;
     document.getElementById('workPageDesc').innerText = w.description || '';
     document.getElementById('workPageWa').href = `https://wa.me{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أعجبني هذا العمل وأرغب في الاستفسار عنه: ' + w.title)}`;
-    
+    const extraImgs = siteData.workImages.filter(img => img.work_id === w.id);
+let galHTML = '';
+extraImgs.forEach(item => {
+    galHTML += `<div class="portfolio-item"><img src="${item.image_url}"><div class="portfolio-overlay"><p style="color:#111820;font-weight:bold;text-shadow:none;">${item.caption || ''}</p></div></div>`;
+});
+if(document.getElementById('workPageGallery')) document.getElementById('workPageGallery').innerHTML = galHTML;
+
     document.querySelectorAll('section, .stats').forEach(el => { if(el.id !== 'workDetailsPage') el.style.display = 'none'; });
     document.getElementById('workDetailsPage').style.display = 'block';
     window.scrollTo(0, 0);
+}
+
+    async function addExtraWorkImage() {
+    const workId = document.getElementById('selectWorkForImg').value;
+    const fileInput = document.getElementById('extraWorkFile');
+    const caption = document.getElementById('extraWorkCaption').value;
+    if (!workId || !fileInput.files[0]) return alert('اختر العمل والصورة أولاً');
+    const url = await uploadFile(fileInput.files[0]);
+    if (!url) return;
+    const { error } = await sb.from('work_images').insert([{ work_id: parseInt(workId), image_url: url, caption }]);
+    if (error) return alert('خطأ: ' + error.message);
+    fileInput.value = ''; document.getElementById('extraWorkCaption').value = '';
+    alert('تمت إضافة الصورة داخل العمل بنجاح!');
+    await loadFromDB();
 }
 
 function closeWorkPage() {
