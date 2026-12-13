@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | أبو ياسر للمقاولات</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@800&family=Noto+Sans+Arabic:wght@100..900&display=swap" rel="stylesheet">  
+  <link href="https://googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light" onload="initAdminPage()">
+
+    <header>
+        <a href="index.html" class="logo">
+            لوحة تحكم الإدارة
+            <span>أبو ياسر للمقاولات</span>
+        </a>
+        <div class="header-actions">
+            <a href="index.html" class="btn-outline" style="font-size:0.9rem;">العودة للموقع</a>
+            <button class="btn-del" onclick="logoutAdmin()" style="padding:8px 14px; border-radius:8px; font-weight:bold;">تسجيل خروج</button>
+        </div>
+    </header>
+
+    <main style="padding: 30px 5%;">
+        <!-- نموذج تسجيل الدخول -->
+        <div id="loginSection" class="admin-panel" style="max-width:400px; margin: 40px auto; text-align:center; padding:30px;">
+            <h3 style="color:var(--primary); margin-bottom:20px;">تسجيل دخول الإدارة</h3>
+            <div class="form-group"><input type="text" id="adminUserInput" placeholder="اسم المستخدم أو البريد" style="text-align:center;"></div>
+            <div class="form-group"><input type="password" id="adminPassInput" placeholder="كلمة المرور" style="text-align:center;"></div>
+            <button class="btn-cta" onclick="checkLogin()" style="width:100%; font-size:1.1rem;">دخول للوحة التحكم</button>
+        </div>
+
+        <!-- لوحة الإدارة بعد تسجيل الدخول -->
+        <div id="adminDashboard" class="admin-panel" style="display:none;">
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('tabWorks', this)">إدارة من أعمالنا</button>
+                <button class="tab-btn" onclick="switchTab('tabMaterials', this)">إدارة المواد</button>
+                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
+                <button class="tab-btn" onclick="switchTab('tabGeneral', this)">الإعدادات وكلمة المرور</button>
+            </div>
+
+            <!-- تبويب الأعمال -->
+            <div class="tab-content active" id="tabWorks">
+                <h4 style="margin-bottom:10px;">إضافة أو تعديل عمل في (من أعمالنا)</h4>
+                <input type="hidden" id="workEditIndex" value="-1">
+                <div class="form-group"><label>عنوان العمل</label><input type="text" id="workTitle" placeholder="مثال: ديكور مجلس مودرن"></div>
+                <div class="form-group"><label>التصنيف</label><input type="text" id="workCat" placeholder="مثال: ديكور"></div>
+                <div class="form-group"><label>صورة العمل</label><input type="file" id="workFile" accept="image/*" style="margin-bottom:5px;"><input type="text" id="workImgUrl" placeholder="أو الصق رابط الصورة"></div>
+                <div class="form-group"><label>تفاصيل العمل</label><textarea id="workDesc" rows="3"></textarea></div>
+                <button class="btn-cta" onclick="saveWork()">حفظ العمل</button>
+                <hr style="margin:20px 0;">
+                <h4 style="margin-bottom:10px;">إضافة صور إضافية داخل عمل موجود</h4>
+                <div class="form-group"><label>اختر العمل</label><select id="selectWorkForImg"></select></div>
+                <div class="form-group"><label>صورة إضافية</label><input type="file" id="extraWorkFile" accept="image/*"></div>
+                <div class="form-group"><label>وصف مختصر للصورة (اختياري)</label><input type="text" id="extraWorkCaption" placeholder="مثال: زاوية أخرى للمجلس"></div>
+                <button class="btn-cta" onclick="addExtraWorkImage()">+ إضافة الصورة داخل العمل</button>
+                <hr style="margin:20px 0;">
+                <h4>الأعمال المضافة حالياً</h4>
+                <div id="adminWorksList" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- تبويب المواد -->
+            <div class="tab-content" id="tabMaterials">
+                <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
+                <input type="hidden" id="matEditIndex" value="-1">
+                <div class="form-group"><label>اسم المادة</label><input type="text" id="matName" placeholder="مثال: بديل الرخام"></div>
+                <div class="form-group"><label>القسم التابع له</label><select id="matCat"></select></div>
+                <div class="form-group"><label>صورة المادة (ارفع من جهازك أو ضع رابط)</label>
+                    <input type="file" id="matFile" accept="image/*" style="margin-bottom:5px;">
+                    <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
+                </div>
+                <div class="form-group"><label>وصف المادة</label><textarea id="matDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>ترتيب الظهور (1 يظهر أولاً)</label><input type="number" id="matOrder" value="1"></div>
+                <button class="btn-cta" onclick="saveMaterial()">حفظ المادة</button>
+                <hr style="margin:20px 0;">
+                <h4>المواد المضافة حالياً</h4>
+                <div id="adminMaterialsList" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- تبويب الأقسام -->
+            <div class="tab-content" id="tabSections">
+                <h4 style="margin-bottom:10px;">إضافة أو تعديل قسم</h4>
+                <input type="hidden" id="secEditIndex" value="-1">
+                <div class="form-group"><label>أيقونة القسم (مثل: 🎨 أو 🏗️)</label><input type="text" id="secIcon" placeholder="🎨"></div>
+                <div class="form-group"><label>اسم القسم</label><input type="text" id="secTitle"></div>
+                <div class="form-group"><label>وصف القسم</label><textarea id="secDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>صورة القسم (اختياري)</label><input type="file" id="secFile" accept="image/*"><input type="text" id="secImgUrl" placeholder="أو الصق رابط الصورة"></div>
+                <button class="btn-cta" onclick="saveSection()">حفظ القسم</button>
+                <hr style="margin:20px 0;">
+                <h4>الأقسام الحالية</h4>
+                <div id="adminSectionsList" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- تبويب الإعدادات -->
+            <div class="tab-content" id="tabGeneral">
+                <h4 style="margin-bottom:10px;">تغيير كلمة المرور</h4>
+                <div class="form-group"><label>كلمة المرور الجديدة</label><input type="text" id="inNewPass" placeholder="اكتب كلمة مرور جديدة"></div>
+                <hr style="margin:15px 0;">
+                <div class="form-group"><label>اسم المؤسسة</label><input type="text" id="inTitleMain"></div>
+                <div class="form-group"><label>العنوان الفرعي</label><input type="text" id="inTitleSub"></div>
+                <div class="form-group"><label>وصف الهيرو</label><textarea id="inHeroDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>رابط صورة الهيرو</label><input type="text" id="inHeroImg"></div>
+                <div class="form-group"><label>رقم الواتساب</label><input type="text" id="inPhone"></div>
+                <div class="form-group"><label>الموقع</label><input type="text" id="inAddress"></div>
+                <button class="btn-cta" onclick="saveGeneral()">حفظ الإعدادات</button>
+            </div>
+        </div>
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
