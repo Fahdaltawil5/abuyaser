@@ -24,9 +24,16 @@ let siteData = {
 // ==========================================
 async function loadFromDB() {
     try {
-        const { data: set } = await sb.from('settings').select('*').limit(1);
-        if (set && set.length > 0) {
-            const s = set[0];
+        const [setRes, secsRes, matsRes, wrksRes, wImgsRes] = await Promise.all([
+            sb.from('settings').select('*').limit(1),
+            sb.from('sections').select('*').order('id'),
+            sb.from('materials').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+            sb.from('works').select('*').order('id', { ascending: false }),
+            sb.from('work_images').select('*').order('id')
+        ]);
+
+        if (setRes.data && setRes.data.length > 0) {
+            const s = setRes.data[0];
             if (s.company_name) siteData.titleMain = s.company_name;
             if (s.subtitle) siteData.titleSub = s.subtitle;
             if (s.hero_desc) siteData.heroDesc = s.hero_desc;
@@ -34,18 +41,10 @@ async function loadFromDB() {
             if (s.whatsapp) siteData.phone = s.whatsapp;
             if (s.location) siteData.address = s.location;
         }
-
-        const { data: secs } = await sb.from('sections').select('*').order('id');
-        if (secs) siteData.sections = secs;
-
-        const { data: mats } = await sb.from('materials').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true });
-        if (mats) siteData.materials = mats;
-
-        const { data: wrks } = await sb.from('works').select('*').order('id', { ascending: false });
-        if (wrks) siteData.works = wrks;
-
-        const { data: wImgs } = await sb.from('work_images').select('*').order('id');
-        if (wImgs) siteData.workImages = wImgs;
+        if (secsRes.data) siteData.sections = secsRes.data;
+        if (matsRes.data) siteData.materials = matsRes.data;
+        if (wrksRes.data) siteData.works = wrksRes.data;
+        if (wImgsRes.data) siteData.workImages = wImgsRes.data;
 
         renderSite();
 
@@ -57,6 +56,7 @@ async function loadFromDB() {
     }
 }
 
+
 // ==========================================
 // 3. عرض البيانات في الصفحات المفتوحة
 // ==========================================
@@ -65,7 +65,7 @@ function renderSite() {
     if (logoEl) logoEl.innerHTML = `${siteData.titleMain}<span>${siteData.titleSub}</span>`;
 
     const waFloat = document.getElementById('whatsappFloat');
-    if (waFloat) waFloat.href = `https://wa.me{siteData.phone}`;
+    if (waFloat) waFloat.href = `https://wa.me/{siteData.phone}`;
 
     const heroTitle = document.getElementById('displayHeroTitle');
     if (heroTitle) heroTitle.innerHTML = `${siteData.titleMain}<span>${siteData.titleSub}</span>`;
