@@ -1,9 +1,10 @@
 // ==========================================
 // 1. إعداد الاتصال بـ Supabase
 // ==========================================
-https://kckfrhfkzuevxlooxdqy.supabase.co'; 
+const SB_URL = 'https://kckfrhfkzuevxlooxdqy.supabase.co';
 const SB_KEY = 'sb_publishable_LwZh7u2RrMEMQn2EvRkLww_-r-pAlFC';
-const sB_URL = supabase.createClient(SB_URL, SB_KEY);
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
 
 let siteData = {
     titleMain: "أبو ياسر للمقاولات",
