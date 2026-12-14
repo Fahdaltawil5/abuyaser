@@ -90,7 +90,7 @@ function renderSite() {
                 ${imgTag}
                 <h3>${s.title}</h3>
                 <p>${s.description || ''}</p>
-                <span style="display:inline-block;margin-top:12px;color:var(--primary);font-weight:bold;font-size:0.9rem;">عرض التفاصيل والمواد ⬅</span>
+                <span style="display:inline-block;margin-top:12px;color:var(--primary);font-weight:bold;font-size:0.9rem;">عرض التفاصيل  ⬅</span>
             </div>`;
         selHTML += `<option value="${s.title}">${s.title}</option>`;
     });
