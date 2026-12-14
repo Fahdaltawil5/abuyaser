@@ -65,7 +65,7 @@ function renderSite() {
     if (logoEl) logoEl.innerHTML = `${siteData.titleMain}<span>${siteData.titleSub}</span>`;
 
     const waFloat = document.getElementById('whatsappFloat');
-    if (waFloat) waFloat.href = `https://wa.me/{siteData.phone}`;
+    if (waFloat) waFloat.href = `https://wa.me/+966559462521`;
 
     const heroTitle = document.getElementById('displayHeroTitle');
     if (heroTitle) heroTitle.innerHTML = `${siteData.titleMain}<span>${siteData.titleSub}</span>`;
@@ -198,7 +198,7 @@ function openWorkView(workId) {
     document.getElementById('workPageCat').innerText = w.category || 'أعمالنا';
     document.getElementById('workPageTitle').innerText = w.title;
     document.getElementById('workPageDesc').innerText = w.description || '';
-    document.getElementById('workPageWa').href = `https://wa.me/{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
+    document.getElementById('workPageWa').href = `https://wa.me/+966559462521/?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
 
     const extraImgs = siteData.workImages.filter(img => img.work_id === w.id);
     let galHTML = '';
@@ -221,7 +221,7 @@ function openImagePreview(img, title, desc) {
     document.getElementById('previewModalImg').src = img;
     document.getElementById('previewModalTitle').innerText = title;
     document.getElementById('previewModalDesc').innerText = desc;
-    document.getElementById('previewModalWa').href = `https://wa.me{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أستفسر عن: ' + title)}`;
+    document.getElementById('previewModalWa').href = `https://wa.me/+966559462521/?text=${encodeURIComponent('السلام عليكم، أستفسر عن: ' + title)}`;
     modal.style.display = 'block';
 }
 
