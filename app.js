@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const details = document.getElementById('clientDetails').value;
 
             const msg = `السلام عليكم، طلب عرض سعر جديد من الموقع:\n*الاسم:* ${name}\n*الجوال:* ${phone}\n*الخدمة:* ${service}\n*التفاصيل:* ${details}`;
-            window.open(`https://wa.me{siteData.phone}?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(`https://wa.me/+966559462521?text=${encodeURIComponent(msg)}`, '_blank');
         });
     }
     loadFromDB();
@@ -482,8 +482,8 @@ async function deleteWork(id) {
     if (confirm('حذف هذا العمل؟')) {
         await sb.from('works').delete().eq('id', id);
         await loadFromDB();
-    }
-
+       } 
+    } 
 
 async function addExtraWorkImage() {
     const workId = document.getElementById('selectWorkForImg').value;
