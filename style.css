@@ -351,14 +351,14 @@ footer {
     background: #031bdd;
     color: #fff;
     text-align: center;
-    padding: 20px 5%;
+    padding: 30px 5%;
     margin-top: auto;
 }
 
 .whatsapp-float {
     position: fixed;
-    bottom: 80px;
-    left: 15px;
+    bottom: 100px;
+    left: 10px;
     background: #25d366;
     color: #fff;
     padding: 10px 16px;
