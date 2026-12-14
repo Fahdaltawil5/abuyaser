@@ -220,7 +220,7 @@ function openWorkView(workId) {
     document.title = `${w.title} | أبو ياسر للمقاولات`;
 
     document.getElementById('workPageImg').src = w.image_url || 'hero.jpg';
-    document.getElementById('workPageCat').innerText = w.category || 'أعمالنا';
+    if (document.getElementById('workPageCat')) document.getElementById('workPageCat').innerText = w.category || 'أعمالنا';
     document.getElementById('workPageTitle').innerText = w.title;
     document.getElementById('workPageDesc').innerText = w.description || '';
     document.getElementById('workPageWa').href = `https://wa.me/+966559462521/?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
