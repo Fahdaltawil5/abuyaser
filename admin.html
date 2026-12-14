@@ -47,7 +47,7 @@
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل عمل في (من أعمالنا)</h4>
                 <input type="hidden" id="workEditIndex" value="-1">
                 <div class="form-group"><label>عنوان العمل</label><input type="text" id="workTitle" placeholder="مثال: ديكور مجلس مودرن"></div>
-                <!--<div class="form-group"><label>التصنيف</label><input type="text" id="workCat" placeholder="مثال: ديكور"></div>--> 
+                
                 <div class="form-group"><label>صورة العمل</label><input type="file" id="workFile" accept="image/*" style="margin-bottom:5px;"><input type="text" id="workImgUrl" placeholder="أو الصق رابط الصورة"></div>
                 <div class="form-group"><label>تفاصيل العمل</label><textarea id="workDesc" rows="3"></textarea></div>
                 <button class="btn-cta" onclick="saveWork()">حفظ العمل</button>
@@ -67,7 +67,7 @@
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
                 <input type="hidden" id="matEditIndex" value="-1">
                 <div class="form-group"><label>العنوان (اختياري)</label><input type="text" id="matName" placeholder="اتركه فارغاً إذا أردت إضافة نص أو صورة فقط"></div>
-                <div class="form-group"><label>القسم التابع له</label><select id="matCat, workCat"></select></div>
+                <div class="form-group"><label>القسم التابع له</label><select id="matCat workCat"></select></div>
                 <div class="form-group"><label>صورة (اختياري - اتركه فارغاً لإضافة نص داخلي فقط)</label>
                   <input type="file" id="matFile" accept="image/*" style="margin-bottom:5px;">
                   <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
