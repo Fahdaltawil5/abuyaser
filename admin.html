@@ -38,7 +38,7 @@
             <div class="admin-tabs">
                 <button class="tab-btn active" onclick="switchTab('tabWorks', this)">إدارة من أعمالنا</button>
                 <button class="tab-btn" onclick="switchTab('tabMaterials', this)">إدارة المواد</button>
-                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الأقسام</button>
+                <button class="tab-btn" onclick="switchTab('tabSections', this)">إدارة الخدمات</button>
                 <button class="tab-btn" onclick="switchTab('tabGeneral', this)">الإعدادات وكلمة المرور</button>
             </div>
 
@@ -67,7 +67,7 @@
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
                 <input type="hidden" id="matEditIndex" value="-1">
                 <div class="form-group"><label>العنوان (اختياري)</label><input type="text" id="matName" placeholder="اتركه فارغاً إذا أردت إضافة نص أو صورة فقط"></div>
-                <div class="form-group"><label>القسم التابع له</label><select id="matCat workCat"></select></div>
+                <div class="form-group"><label>القسم التابع له</label><select id="matCat"></select></div>
                 <div class="form-group"><label>صورة (اختياري - اتركه فارغاً لإضافة نص داخلي فقط)</label>
                   <input type="file" id="matFile" accept="image/*" style="margin-bottom:5px;">
                   <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
