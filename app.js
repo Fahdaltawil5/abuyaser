@@ -97,7 +97,18 @@ function renderSite() {
 
     if (document.getElementById('servicesContainer')) document.getElementById('servicesContainer').innerHTML = secHTML;
     if (document.getElementById('contactServiceSelect')) document.getElementById('contactServiceSelect').innerHTML = selHTML;
-    if (document.getElementById('matCat')) document.getElementById('matCat').innerHTML = selHTML;
+        if (document.getElementById('contactServiceSelect')) document.getElementById('contactServiceSelect').innerHTML = selHTML;
+    
+    if (document.getElementById('matCat')) {
+        let workOptions = '';
+        siteData.works.forEach(w => {
+            workOptions += `<option value="${w.title}">${w.title}</option>`;
+        });
+        document.getElementById('matCat').innerHTML = `
+            <optgroup label="أقسام خدماتنا">${selHTML}</optgroup>
+            <optgroup label="من أعمالنا">${workOptions}</optgroup>
+        `;
+    }
 
     let workHTML = '';
     const isHomePage = document.body.dataset.page === 'home';
@@ -225,8 +236,11 @@ function openWorkView(workId) {
     document.getElementById('workPageDesc').innerText = w.description || '';
     document.getElementById('workPageWa').href = `https://wa.me/+966559462521/?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
 
-    const extraImgs = siteData.workImages.filter(img => img.work_id === w.id);
+        const extraImgs = siteData.workImages.filter(img => img.work_id === w.id);
+    const workMaterials = siteData.materials.filter(m => m.category === w.title);
     let galHTML = '';
+
+    // عرض الصور الإضافية المرفوعة للعمل
     extraImgs.forEach(item => {
         galHTML += `
             <div class="portfolio-item" onclick="openImagePreview('${item.image_url}', '${w.title}', '${item.caption || ''}')" style="cursor:pointer;">
@@ -236,6 +250,29 @@ function openWorkView(workId) {
                 </div>
             </div>`;
     });
+
+    // عرض المواد أو النصوص المضافة من تبويب المواد والتابعة لهذا العمل
+    workMaterials.forEach(m => {
+        const hasImage = m.image_url && m.image_url.trim() !== '' && m.image_url !== 'hero.jpg';
+        if (!hasImage) {
+            galHTML += `
+                <div class="box-white" style="grid-column: 1 / -1; line-height: 1.8; border-right: 4px solid var(--accent);">
+                    ${m.name ? `<h4 style="color:var(--primary); margin-bottom:8px; font-size:1.3rem;">${m.name}</h4>` : ''}
+                    <p style="color:#333; font-size:1.05rem; white-space:pre-line;">${m.description || ''}</p>
+                </div>`;
+        } else {
+            galHTML += `
+                <div class="service-card" onclick="openImagePreview('${m.image_url}', '${m.name || w.title}', '${(m.description || '').replace(/'/g, "\\'")}')" style="cursor:pointer; padding:0; overflow:hidden; text-align:right;">
+                    <img src="${m.image_url}" alt="${m.name || w.title}" style="width:100%; height:260px; object-fit:cover; display:block;">
+                    ${(m.name || m.description) ? `
+                    <div style="padding:15px;">
+                        ${m.name ? `<h4 style="color:var(--primary); margin-bottom:6px; font-size:1.2rem;">${m.name}</h4>` : ''}
+                        ${m.description ? `<p style="color:#444; font-size:0.98rem; line-height:1.6;">${m.description}</p>` : ''}
+                    </div>` : ''}
+                </div>`;
+        }
+    });
+
     if (document.getElementById('workPageGallery')) document.getElementById('workPageGallery').innerHTML = galHTML;
 }
 
