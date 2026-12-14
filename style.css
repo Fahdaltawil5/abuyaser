@@ -357,12 +357,12 @@ footer {
 
 .whatsapp-float {
     position: fixed;
-    bottom: 470px;
+    bottom: 170px;
     left: 3px;
     background: #25d366;
     color: #fff;
     padding: 8px 10px;
-    border-radius: 50px;
+    border-radius: 40px;
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     z-index: 950;
