@@ -28,7 +28,7 @@ async function loadFromDB() {
             sb.from('settings').select('*').limit(1),
             sb.from('sections').select('*').order('id'),
             sb.from('materials').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
-            sb.from('works').select('*').order('id', { ascending: false }),
+            sb.from('works').select('*').order('sort_order', { ascending: true }).order('id', { ascending: false }),
             sb.from('work_images').select('*').order('id')
         ]);
 
@@ -471,12 +471,14 @@ async function saveWork() {
         const uploaded = await uploadFile(fileInput.files.item(0));
         if (uploaded) imgUrl = uploaded;
     }
-    const obj = {
+        const obj = {
         title: document.getElementById('workTitle').value,
         category: document.getElementById('workCat').value || 'عام',
         image_url: imgUrl || 'hero.jpg',
-        description: document.getElementById('workDesc').value
+        description: document.getElementById('workDesc').value,
+        sort_order: parseInt(document.getElementById('workOrder').value) || 1
     };
+
     if (!obj.title) return alert('اكتب عنوان العمل');
     const res = (editId === '-1') 
         ? await sb.from('works').insert([obj]) 
@@ -499,6 +501,8 @@ function editWork(i) {
     document.getElementById('workCat').value = w.category || '';
     document.getElementById('workImgUrl').value = w.image_url || '';
     document.getElementById('workDesc').value = w.description || '';
+    document.getElementById('workOrder').value = w.sort_order || 1;
+
 }
 
 async function deleteWork(id) {
