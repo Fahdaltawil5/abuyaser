@@ -3,7 +3,7 @@
 // ==========================================
 https://kckfrhfkzuevxlooxdqy.supabase.co'; 
 const SB_KEY = 'sb_publishable_LwZh7u2RrMEMQn2EvRkLww_-r-pAlFC';
-const sb = supabase.createClient(SB_URL, SB_KEY);
+const sB_URL = supabase.createClient(SB_URL, SB_KEY);
 
 let siteData = {
     titleMain: "أبو ياسر للمقاولات",
