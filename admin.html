@@ -66,13 +66,13 @@
             <div class="tab-content" id="tabMaterials">
                 <h4 style="margin-bottom:10px;">إضافة أو تعديل مادة جديدة</h4>
                 <input type="hidden" id="matEditIndex" value="-1">
-                <div class="form-group"><label>اسم المادة</label><input type="text" id="matName" placeholder="مثال: بديل الرخام"></div>
+                <div class="form-group"><label>العنوان (اختياري)</label><input type="text" id="matName" placeholder="اتركه فارغاً إذا أردت إضافة نص أو صورة فقط"></div>
                 <div class="form-group"><label>القسم التابع له</label><select id="matCat"></select></div>
-                <div class="form-group"><label>صورة المادة (ارفع من جهازك أو ضع رابط)</label>
-                    <input type="file" id="matFile" accept="image/*" style="margin-bottom:5px;">
-                    <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
-                </div>
-                <div class="form-group"><label>وصف المادة</label><textarea id="matDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>صورة (اختياري - اتركه فارغاً لإضافة نص داخلي فقط)</label>
+                  <input type="file" id="matFile" accept="image/*" style="margin-bottom:5px;">
+                  <input type="text" id="matImgUrl" placeholder="أو الصق رابط الصورة هنا">
+             </div>
+                <div class="form-group"><label>النص الداخلي أو الوصف</label><textarea id="matDesc" rows="3" placeholder="اكتب النص الداخلي هنا..."></textarea></div>
                 <div class="form-group"><label>ترتيب الظهور (1 يظهر أولاً)</label><input type="number" id="matOrder" value="1"></div>
                 <button class="btn-cta" onclick="saveMaterial()">حفظ المادة</button>
                 <hr style="margin:20px 0;">
@@ -88,6 +88,8 @@
                 <div class="form-group"><label>اسم القسم</label><input type="text" id="secTitle"></div>
                 <div class="form-group"><label>وصف القسم</label><textarea id="secDesc" rows="2"></textarea></div>
                 <div class="form-group"><label>صورة القسم (اختياري)</label><input type="file" id="secFile" accept="image/*"><input type="text" id="secImgUrl" placeholder="أو الصق رابط الصورة"></div>
+                <div class="form-group"><label>وصف القسم المختصر (يظهر في البطاقة الخارجية)</label><textarea id="secDesc" rows="2"></textarea></div>
+                <div class="form-group"><label>النص التفصيلي الداخلي (يظهر في أعلى صفحة القسم فوق الصور)</label><textarea id="secDetailsText" rows="5" placeholder="اكتب هنا المقالة أو الشرح التفصيلي للقسم..."></textarea></div>
                 <button class="btn-cta" onclick="saveSection()">حفظ القسم</button>
                 <hr style="margin:20px 0;">
                 <h4>الأقسام الحالية</h4>
