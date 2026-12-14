@@ -483,7 +483,7 @@ async function deleteWork(id) {
         await sb.from('works').delete().eq('id', id);
         await loadFromDB();
     }
-}
+
 
 async function addExtraWorkImage() {
     const workId = document.getElementById('selectWorkForImg').value;
