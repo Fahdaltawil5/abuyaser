@@ -156,20 +156,44 @@ function openSectionView(secTitle) {
     document.getElementById('secPageTitle').innerText = secTitle;
     document.getElementById('secPageDesc').innerText = sec ? (sec.description || '') : '';
 
+    // عرض النص التفصيلي الداخلي للقسم إن وجد
+    const detailsBox = document.getElementById('secPageDetailsBox');
+    if (detailsBox) {
+        if (sec && sec.details_text && sec.details_text.trim() !== '') {
+            detailsBox.innerText = sec.details_text;
+            detailsBox.style.display = 'block';
+        } else {
+            detailsBox.style.display = 'none';
+        }
+    }
+
     const filtered = siteData.materials.filter(m => m.category === secTitle);
     let html = '';
-    if (filtered.length === 0) {
-        html = '<p style="text-align:center;grid-column:1/-1;color:#666;padding:30px;">لا توجد مواد مضافة في هذا القسم حالياً.</p>';
+    if (filtered.length === 0 && (!sec || !sec.details_text)) {
+        html = '<p style="text-align:center;grid-column:1/-1;color:#666;padding:30px;">لا توجد تفاصيل مضافة في هذا القسم حالياً.</p>';
     } else {
         filtered.forEach(m => {
-            html += `
-                <div class="portfolio-item" onclick="openImagePreview('${m.image_url || 'hero.jpg'}', '${m.name}', '${m.description || ''}')" style="cursor:pointer;">
-                    <img src="${m.image_url || 'hero.jpg'}" alt="${m.name}">
-                    <div class="portfolio-overlay">
-                        <h4>${m.name}</h4>
-                        <p style="color:#111820; font-size:0.9rem; text-shadow:none;">${m.description || ''}</p>
-                    </div>
-                </div>`;
+            const hasImage = m.image_url && m.image_url.trim() !== '' && m.image_url !== 'hero.jpg';
+            
+            if (!hasImage) {
+                // بطاقة نص داخلي فقط بدون صورة
+                html += `
+                    <div class="box-white" style="grid-column: 1 / -1; line-height: 1.8; border-right: 4px solid var(--accent);">
+                        ${m.name ? `<h4 style="color:var(--primary); margin-bottom:8px; font-size:1.3rem;">${m.name}</h4>` : ''}
+                        <p style="color:#333; font-size:1.05rem; white-space:pre-line;">${m.description || ''}</p>
+                    </div>`;
+            } else {
+                // بطاقة صورة نظيفة مع ظهور النص تحتها وليس فوقها
+                html += `
+                    <div class="service-card" onclick="openImagePreview('${m.image_url}', '${m.name || secTitle}', '${(m.description || '').replace(/'/g, "\\'")}')" style="cursor:pointer; padding:0; overflow:hidden; text-align:right;">
+                        <img src="${m.image_url}" alt="${m.name || secTitle}" style="width:100%; height:260px; object-fit:cover; display:block;">
+                        ${(m.name || m.description) ? `
+                        <div style="padding:15px;">
+                            ${m.name ? `<h4 style="color:var(--primary); margin-bottom:6px; font-size:1.2rem;">${m.name}</h4>` : ''}
+                            ${m.description ? `<p style="color:#444; font-size:0.98rem; line-height:1.6;">${m.description}</p>` : ''}
+                        </div>` : ''}
+                    </div>`;
+            }
         });
     }
     document.getElementById('secPageMaterials').innerHTML = html;
@@ -178,6 +202,7 @@ function openSectionView(secTitle) {
     detailsContainer.style.display = 'block';
     window.scrollTo(0, 0);
 }
+
 
 function closeSectionView() {
     const listContainer = document.getElementById('servicesListView');
@@ -354,34 +379,38 @@ async function saveSection() {
     const editId = document.getElementById('secEditIndex').value;
     let imgUrl = document.getElementById('secImgUrl').value;
     const fileInput = document.getElementById('secFile');
-    if (fileInput && fileInput.files[0]) {
-        const uploaded = await uploadFile(fileInput.files[0]);
+    if (fileInput && fileInput.files.length > 0) {
+        const uploaded = await uploadFile(fileInput.files.item(0));
         if (uploaded) imgUrl = uploaded;
     }
     const obj = {
         icon: document.getElementById('secIcon').value || '🏗️',
         title: document.getElementById('secTitle').value,
         description: document.getElementById('secDesc').value,
+        details_text: document.getElementById('secDetailsText').value,
         image_url: imgUrl
     };
     if (!obj.title) return alert('اكتب اسم القسم');
-    const { error } = (editId === '-1') ? await sb.from('sections').insert([obj]) : await sb.from('sections').update(obj).eq('id', editId);
-    if (error) return alert('خطأ: ' + error.message);
+    const res = (editId === '-1') ? await sb.from('sections').insert([obj]) : await sb.from('sections').update(obj).eq('id', editId);
+    if (res.error) return alert('خطأ: ' + res.error.message);
     document.getElementById('secEditIndex').value = '-1';
-    document.getElementById('secIcon').value = ''; document.getElementById('secTitle').value = ''; document.getElementById('secDesc').value = ''; document.getElementById('secImgUrl').value = '';
+    document.getElementById('secIcon').value = ''; document.getElementById('secTitle').value = ''; 
+    document.getElementById('secDesc').value = ''; document.getElementById('secDetailsText').value = ''; document.getElementById('secImgUrl').value = '';
     if (fileInput) fileInput.value = '';
     alert('تم حفظ القسم!');
     await loadFromDB();
 }
 
 function editSection(i) {
-    const s = siteData.sections[i];
+    const s = siteData.sections.at(i);
     document.getElementById('secEditIndex').value = s.id;
     document.getElementById('secIcon').value = s.icon || '';
     document.getElementById('secTitle').value = s.title || '';
     document.getElementById('secDesc').value = s.description || '';
+    document.getElementById('secDetailsText').value = s.details_text || '';
     document.getElementById('secImgUrl').value = s.image_url || '';
 }
+
 
 async function deleteSection(id) {
     if (confirm('حذف القسم؟')) { await sb.from('sections').delete().eq('id', id); await loadFromDB(); }
@@ -389,28 +418,33 @@ async function deleteSection(id) {
 
 async function saveMaterial() {
     const editId = document.getElementById('matEditIndex').value;
-    let imgUrl = document.getElementById('matImgUrl').value;
+    let imgUrl = document.getElementById('matImgUrl').value.trim();
     const fileInput = document.getElementById('matFile');
-    if (fileInput && fileInput.files[0]) {
-        const uploaded = await uploadFile(fileInput.files[0]);
+    if (fileInput && fileInput.files.length > 0) {
+        const uploaded = await uploadFile(fileInput.files.item(0));
         if (uploaded) imgUrl = uploaded;
     }
+    const nameVal = document.getElementById('matName').value.trim();
+    const descVal = document.getElementById('matDesc').value.trim();
+
+    if (!nameVal && !descVal && !imgUrl) return alert('اكتب نصاً أو أضف صورة على الأقل');
+
     const obj = {
-        name: document.getElementById('matName').value,
+        name: nameVal,
         category: document.getElementById('matCat').value || 'عام',
-        image_url: imgUrl || 'hero.jpg',
-        description: document.getElementById('matDesc').value,
+        image_url: imgUrl, // لم نعد نضع hero.jpg كصورة افتراضية لكي يسمح بالنص فقط
+        description: descVal,
         sort_order: parseInt(document.getElementById('matOrder').value) || 1
     };
-    if (!obj.name) return alert('اكتب اسم المادة');
-    const { error } = (editId === '-1') ? await sb.from('materials').insert([obj]) : await sb.from('materials').update(obj).eq('id', editId);
-    if (error) return alert('خطأ: ' + error.message);
+    const res = (editId === '-1') ? await sb.from('materials').insert([obj]) : await sb.from('materials').update(obj).eq('id', editId);
+    if (res.error) return alert('خطأ: ' + res.error.message);
     document.getElementById('matEditIndex').value = '-1';
     document.getElementById('matName').value = ''; document.getElementById('matImgUrl').value = ''; document.getElementById('matDesc').value = ''; document.getElementById('matOrder').value = '1';
     if (fileInput) fileInput.value = '';
-    alert('تم حفظ المادة!');
+    alert('تم الحفظ بنجاح!');
     await loadFromDB();
 }
+
 
 function editMaterial(i) {
     const m = siteData.materials[i];
