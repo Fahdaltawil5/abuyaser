@@ -130,12 +130,9 @@ function goToSection(encodedTitle) {
 }
 
 function goToWork(workId) {
-    if (window.location.pathname.includes('portfolio.html')) {
-        openWorkView(workId);
-    } else {
-        window.location.href = `portfolio.html?work=${workId}`;
-    }
+    window.location.href = `work-details.html?work=${workId}`;
 }
+
 
 function handleUrlParameters() {
     const params = new URLSearchParams(window.location.search);
@@ -192,40 +189,31 @@ function closeSectionView() {
 
 function openWorkView(workId) {
     const w = siteData.works.find(item => item.id === workId);
-    const listContainer = document.getElementById('portfolioListView');
     const detailsContainer = document.getElementById('workDetailsView');
     if (!w || !detailsContainer) return;
+
+    document.title = `${w.title} | أبو ياسر للمقاولات`;
 
     document.getElementById('workPageImg').src = w.image_url || 'hero.jpg';
     document.getElementById('workPageCat').innerText = w.category || 'أعمالنا';
     document.getElementById('workPageTitle').innerText = w.title;
     document.getElementById('workPageDesc').innerText = w.description || '';
-    document.getElementById('workPageWa').href = `https://wa.me{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
+    document.getElementById('workPageWa').href = `https://wa.me/{siteData.phone}?text=${encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن هذا العمل: ' + w.title)}`;
 
     const extraImgs = siteData.workImages.filter(img => img.work_id === w.id);
     let galHTML = '';
     extraImgs.forEach(item => {
         galHTML += `
             <div class="portfolio-item" onclick="openImagePreview('${item.image_url}', '${w.title}', '${item.caption || ''}')" style="cursor:pointer;">
-                <img src="${item.image_url}">
+                <img src="${item.image_url}" alt="${item.caption || w.title}">
                 <div class="portfolio-overlay">
                     <p style="color:#111820;font-weight:bold;text-shadow:none;">${item.caption || ''}</p>
                 </div>
             </div>`;
     });
     if (document.getElementById('workPageGallery')) document.getElementById('workPageGallery').innerHTML = galHTML;
+}
 
-    if (listContainer) listContainer.style.display = 'none';
-    detailsContainer.style.display = 'block';
-    window.scrollTo(0, 0);
-}
-function closeWorkView() {
-    const listContainer = document.getElementById('portfolioListView');
-    const detailsContainer = document.getElementById('workDetailsView');
-    if (detailsContainer) detailsContainer.style.display = 'none';
-    if (listContainer) listContainer.style.display = 'block';
-    window.history.replaceState({}, '', 'portfolio.html');
-}
 
 function openImagePreview(img, title, desc) {
     const modal = document.getElementById('imagePreviewModal');
@@ -251,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const details = document.getElementById('clientDetails').value;
 
             const msg = `السلام عليكم، طلب عرض سعر جديد من الموقع:\n*الاسم:* ${name}\n*الجوال:* ${phone}\n*الخدمة:* ${service}\n*التفاصيل:* ${details}`;
-            window.open(`https://wa.me/+966559462521?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(`https://wa.me/+966559462521/?text=${encodeURIComponent(msg)}`, '_blank');
         });
     }
     loadFromDB();
