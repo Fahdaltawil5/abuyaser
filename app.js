@@ -29,7 +29,8 @@ async function loadFromDB() {
             sb.from('sections').select('*').order('id'),
             sb.from('materials').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
             sb.from('works').select('*').order('sort_order', { ascending: true }).order('id', { ascending: false }),
-            sb.from('work_images').select('*').order('id')
+            sb.from('work_images').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true })
+
         ]);
 
         if (setRes.data && setRes.data.length > 0) {
@@ -380,6 +381,11 @@ function loadAdminFields() {
     let wOpt = '';
     siteData.works.forEach(w => wOpt += `<option value="${w.id}">${w.title}</option>`);
     document.getElementById('selectWorkForImg').innerHTML = wOpt;
+        if(document.getElementById('selectWorkForImg')) {
+        document.getElementById('selectWorkForImg').innerHTML = wOpt;
+        renderAdminExtraImages();
+    }
+
 }
 
 async function uploadFile(file) {
@@ -553,13 +559,60 @@ async function addExtraWorkImage() {
     const workId = document.getElementById('selectWorkForImg').value;
     const fileInput = document.getElementById('extraWorkFile');
     const caption = document.getElementById('extraWorkCaption').value;
+    const sortOrder = parseInt(document.getElementById('extraWorkOrder').value) || 1;
+
     if (!workId || fileInput.files.length === 0) return alert('اختر العمل والصورة أولاً');
     const url = await uploadFile(fileInput.files.item(0));
     if (!url) return;
-    const res = await sb.from('work_images').insert([{ work_id: parseInt(workId), image_url: url, caption: caption }]);
+
+    const res = await sb.from('work_images').insert([{ work_id: parseInt(workId), image_url: url, caption: caption, sort_order: sortOrder }]);
     if (res.error) return alert('خطأ: ' + res.error.message);
+
     fileInput.value = '';
     document.getElementById('extraWorkCaption').value = '';
+    document.getElementById('extraWorkOrder').value = '1';
     alert('تمت إضافة الصورة داخل العمل بنجاح!');
     await loadFromDB();
+}
+
+function renderAdminExtraImages() {
+    const container = document.getElementById('adminExtraImagesList');
+    const workId = parseInt(document.getElementById('selectWorkForImg').value);
+    if (!container || !workId) return;
+
+    const imgs = siteData.workImages.filter(img => img.work_id === workId);
+    if (imgs.length === 0) {
+        container.innerHTML = '<p style="color:#666; font-size:0.9rem;">لا توجد صور إضافية لهذا العمل.</p>';
+        return;
+    }
+
+    let html = '<h5 style="margin-bottom:8px; color:var(--primary);">ترتيب الصور الداخلية لهذا العمل:</h5>';
+    imgs.forEach(img => {
+        html += `
+            <div class="admin-item">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="${img.image_url}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+                    <span>${img.caption || 'بدون وصف'}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <label style="font-size:0.85rem;">الترتيب:</label>
+                    <input type="number" value="${img.sort_order || 1}" onchange="updateExtraImgOrder(${img.id}, this.value)" style="width:60px; padding:4px; text-align:center;">
+                    <button class="btn-del" onclick="deleteExtraImg(${img.id})">حذف</button>
+                </div>
+            </div>`;
+    });
+    container.innerHTML = html;
+}
+
+async function updateExtraImgOrder(imgId, newOrder) {
+    const { error } = await sb.from('work_images').update({ sort_order: parseInt(newOrder) || 1 }).eq('id', imgId);
+    if (error) return alert('خطأ في تحديث الترتيب: ' + error.message);
+    await loadFromDB();
+}
+
+async function deleteExtraImg(imgId) {
+    if (confirm('حذف هذه الصورة؟')) {
+        await sb.from('work_images').delete().eq('id', imgId);
+        await loadFromDB();
+    }
 }
